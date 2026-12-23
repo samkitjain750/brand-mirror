@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" role="img" aria-label="Brand Mirror">
+  <rect width="32" height="32" rx="6" fill="#0B1730"/>
+  <rect x="4" y="4" width="24" height="24" rx="4" stroke="#5BE7FF" stroke-width="2" stroke-dasharray="4 3" opacity="0.6"/>
+  <text x="16" y="19" text-anchor="middle" fill="#f8fafc" font-family="system-ui,sans-serif" font-size="8" font-weight="700">BM</text>
+</svg>

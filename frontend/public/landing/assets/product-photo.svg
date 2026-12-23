@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
+  <rect width="400" height="400" fill="#1e293b"/>
+  <ellipse cx="200" cy="280" rx="120" ry="24" fill="black" opacity="0.25"/>
+  <circle cx="200" cy="200" r="90" fill="url(#jewel)"/>
+  <defs>
+    <radialGradient id="jewel" cx="0.35" cy="0.35">
+      <stop stop-color="#FCD34D"/>
+      <stop offset="0.5" stop-color="#F59E0B"/>
+      <stop offset="1" stop-color="#B45309"/>
+    </radialGradient>
+  </defs>
+  <circle cx="170" cy="170" r="20" fill="white" opacity="0.45"/>
+  <text x="200" y="360" text-anchor="middle" fill="rgba(255,255,255,0.5)" font-size="13" font-family="system-ui">Product showcase</text>
+</svg>

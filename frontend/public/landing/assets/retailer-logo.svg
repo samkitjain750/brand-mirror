@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none">
+  <rect width="200" height="200" rx="24" fill="#0B1730"/>
+  <circle cx="100" cy="88" r="36" fill="url(#rl)"/>
+  <defs>
+    <linearGradient id="rl" x1="64" y1="52" x2="136" y2="124">
+      <stop stop-color="#5BE7FF"/>
+      <stop offset="1" stop-color="#7B4DFF"/>
+    </linearGradient>
+  </defs>
+  <text x="100" y="168" text-anchor="middle" fill="white" font-size="18" font-weight="700" font-family="system-ui">STORE</text>
+</svg>

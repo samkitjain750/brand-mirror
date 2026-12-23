@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 640" fill="none">
+  <rect width="360" height="640" fill="#075E54"/>
+  <rect width="360" height="640" fill="url(#wa)" opacity="0.85"/>
+  <defs>
+    <linearGradient id="wa" x1="0" y1="0" x2="360" y2="640">
+      <stop stop-color="#25D366"/>
+      <stop offset="1" stop-color="#128C7E"/>
+    </linearGradient>
+  </defs>
+  <text x="180" y="280" text-anchor="middle" fill="white" font-size="32" font-weight="700" font-family="system-ui">Weekend</text>
+  <text x="180" y="325" text-anchor="middle" fill="white" font-size="32" font-weight="700" font-family="system-ui">Offer</text>
+  <rect x="40" y="380" width="280" height="120" rx="12" fill="white" opacity="0.2"/>
+  <text x="180" y="450" text-anchor="middle" fill="white" font-size="14" font-family="system-ui">Tap to view store</text>
+</svg>

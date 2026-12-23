@@ -1,0 +1,4 @@
+# Generated database dumps — keep locally, do not commit
+*.sql
+*.sql.gz
+server/.env

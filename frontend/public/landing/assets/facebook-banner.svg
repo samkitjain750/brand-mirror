@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 312" fill="none">
+  <rect width="820" height="312" fill="#071225"/>
+  <rect width="820" height="312" fill="url(#fb)"/>
+  <defs>
+    <linearGradient id="fb" x1="0" y1="0" x2="820" y2="312">
+      <stop stop-color="#2F7DFF"/>
+      <stop offset="1" stop-color="#7B4DFF"/>
+    </linearGradient>
+  </defs>
+  <text x="60" y="140" fill="white" font-size="48" font-weight="700" font-family="system-ui">Brand Mirror</text>
+  <text x="60" y="190" fill="rgba(255,255,255,0.85)" font-size="22" font-family="system-ui">Co-branded campaigns for every retailer</text>
+  <rect x="600" y="80" width="160" height="160" rx="16" fill="white" opacity="0.2"/>
+  <text x="680" y="168" text-anchor="middle" fill="white" font-size="14" font-family="system-ui">Logo</text>
+</svg>

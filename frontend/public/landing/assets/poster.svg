@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 420" fill="none">
+  <rect width="300" height="420" fill="#020B1E"/>
+  <rect x="16" y="16" width="268" height="200" rx="8" fill="url(#po)"/>
+  <defs>
+    <linearGradient id="po" x1="16" y1="16" x2="284" y2="216">
+      <stop stop-color="#2F7DFF"/>
+      <stop offset="1" stop-color="#7B4DFF"/>
+    </linearGradient>
+  </defs>
+  <text x="150" y="130" text-anchor="middle" fill="white" font-size="22" font-weight="700" font-family="system-ui">STORE PROMO</text>
+  <text x="150" y="360" text-anchor="middle" fill="rgba(255,255,255,0.7)" font-size="12" font-family="system-ui">Print-ready · A4</text>
+</svg>

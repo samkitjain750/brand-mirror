@@ -1,0 +1,319 @@
+@import "tailwindcss";
+@import "@fontsource/inter/300.css";
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/500.css";
+@import "@fontsource/inter/600.css";
+@import "@fontsource/inter/700.css";
+
+@plugin "tailwindcss-animate";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-accent-brand: hsl(var(--accent-brand));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-success: hsl(var(--success));
+  --color-warning: hsl(var(--warning));
+  --color-destructive: hsl(var(--destructive));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+  --color-surface: hsl(var(--surface));
+  --color-surface-elevated: hsl(var(--surface-elevated));
+  --color-sidebar: hsl(var(--sidebar));
+  --color-sidebar-foreground: hsl(var(--sidebar-foreground));
+  --color-sidebar-muted: hsl(var(--sidebar-muted));
+  --color-sidebar-border: hsl(var(--sidebar-border));
+  --color-sidebar-active: hsl(var(--sidebar-active));
+}
+
+/* Dark-first design system — Brand Mirror */
+:root {
+  --brand-blue: #2F7DFF;
+  --brand-purple: #7B4DFF;
+  --brand-cyan: #5BE7FF;
+  --brand-indigo: #6366F1;
+  --bg-primary: #020817;
+  --bg-secondary: #071225;
+  --card-bg: #0B1730;
+  --brand-gradient: linear-gradient(135deg, #2F7DFF 0%, #7B4DFF 100%);
+
+  --radius: 0.875rem;
+  --background: 222 84% 5%;
+  --foreground: 210 40% 98%;
+  --card: 222 63% 12%;
+  --card-foreground: 210 40% 98%;
+  --popover: 222 63% 12%;
+  --popover-foreground: 210 40% 98%;
+  --primary: 218 100% 59%;
+  --primary-foreground: 210 40% 98%;
+  --accent-brand: 258 100% 65%;
+  --secondary: 217 68% 9%;
+  --secondary-foreground: 210 40% 98%;
+  --muted: 217 68% 9%;
+  --muted-foreground: 215 20% 58%;
+  --accent: 222 63% 14%;
+  --accent-foreground: 210 40% 98%;
+  --success: 160 84% 39%;
+  --warning: 38 92% 50%;
+  --destructive: 0 84% 60%;
+  --border: 222 63% 16%;
+  --input: 222 63% 16%;
+  --ring: 218 100% 59%;
+  --surface: 217 68% 9%;
+  --surface-elevated: 222 63% 12%;
+  --sidebar: 222 84% 5%;
+  --sidebar-foreground: 215 20% 72%;
+  --sidebar-muted: 215 20% 48%;
+  --sidebar-border: 222 63% 14%;
+  --sidebar-active: 218 100% 59%;
+}
+
+.light {
+  --background: 210 33% 98%;
+  --foreground: 222 47% 11%;
+  --card: 0 0% 100%;
+  --card-foreground: 222 47% 11%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 222 47% 11%;
+  --primary: 221 83% 53%;
+  --primary-foreground: 210 40% 98%;
+  --accent-brand: 262 83% 58%;
+  --secondary: 210 40% 96%;
+  --secondary-foreground: 222 47% 11%;
+  --muted: 210 40% 96%;
+  --muted-foreground: 215 16% 47%;
+  --accent: 214 100% 97%;
+  --accent-foreground: 222 47% 11%;
+  --success: 160 84% 39%;
+  --warning: 38 92% 50%;
+  --destructive: 0 84% 60%;
+  --border: 214 32% 91%;
+  --input: 214 32% 91%;
+  --ring: 221 83% 53%;
+  --surface: 0 0% 100%;
+  --surface-elevated: 210 40% 98%;
+  --sidebar: 222 47% 11%;
+  --sidebar-foreground: 215 20% 72%;
+  --sidebar-muted: 215 20% 55%;
+  --sidebar-border: 217 33% 17%;
+  --sidebar-active: 221 83% 53%;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    @apply scroll-smooth antialiased;
+    color-scheme: dark;
+  }
+
+  html.light {
+    color-scheme: light;
+  }
+
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    overflow-x: hidden;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply border border-white/5 bg-card/70 backdrop-blur-xl;
+  }
+
+  .surface {
+    @apply rounded-2xl border border-border/80 bg-surface-elevated shadow-sm;
+  }
+
+  .text-gradient {
+    background: var(--brand-gradient);
+    @apply bg-clip-text text-transparent;
+  }
+
+  .bg-brand-gradient {
+    background: var(--brand-gradient);
+  }
+
+  .glow-primary,
+  .glow-brand {
+    box-shadow: 0 0 60px -12px color-mix(in srgb, var(--brand-blue) 35%, transparent);
+  }
+
+  /* Premium login experience */
+  .login-grid-pattern {
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, black 20%, transparent 75%);
+  }
+
+  .login-ambient-gradient {
+    background:
+      radial-gradient(ellipse 55% 45% at 15% 25%, rgba(47, 125, 255, 0.22), transparent 70%),
+      radial-gradient(ellipse 50% 40% at 85% 75%, rgba(123, 77, 255, 0.18), transparent 72%),
+      radial-gradient(ellipse 40% 35% at 50% 100%, rgba(91, 231, 255, 0.08), transparent 65%);
+    animation: login-gradient-drift 20s ease-in-out infinite alternate;
+  }
+
+  .login-glass-card {
+    background: rgba(10, 20, 40, 0.75);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow:
+      0 24px 80px -24px rgba(0, 0, 0, 0.65),
+      0 0 0 1px rgba(47, 125, 255, 0.06) inset;
+  }
+
+  .login-submit-btn:not(:disabled):hover {
+    box-shadow:
+      0 12px 40px -8px rgba(47, 125, 255, 0.55),
+      0 8px 32px -12px rgba(123, 77, 255, 0.45);
+  }
+
+  @keyframes login-gradient-drift {
+    0% {
+      opacity: 0.85;
+      transform: scale(1) translate(0, 0);
+    }
+    100% {
+      opacity: 1;
+      transform: scale(1.05) translate(2%, -1%);
+    }
+  }
+
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--muted-foreground) / 0.45) hsl(var(--background));
+  }
+
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: hsl(var(--background));
+    border-radius: 9999px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: hsl(var(--muted-foreground) / 0.45);
+    border-radius: 9999px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--muted-foreground) / 0.65);
+  }
+
+  /* Editor chrome: prevent accidental text selection when dragging on panels/toolbars */
+  .editor-ui {
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  .editor-ui input,
+  .editor-ui textarea,
+  .editor-ui [contenteditable='true'] {
+    user-select: text;
+    -webkit-user-select: text;
+  }
+
+  @keyframes fade-in-up {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes page-enter {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-fade-in-up {
+    animation: fade-in-up 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .animate-page-enter {
+    animation: page-enter 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .sidebar-shell {
+    transition: width 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .sidebar-shell--expanded {
+    width: 260px;
+  }
+
+  .sidebar-shell--collapsed {
+    width: 72px;
+  }
+
+  @keyframes mobile-nav-fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes mobile-nav-slide-in {
+    from {
+      transform: translateX(-100%);
+    }
+    to {
+      transform: translateX(0);
+    }
+  }
+
+  .mobile-nav-overlay {
+    animation: mobile-nav-fade-in 0.2s ease-out both;
+  }
+
+  .mobile-nav-panel {
+    animation: mobile-nav-slide-in 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}

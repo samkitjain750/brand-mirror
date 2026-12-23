@@ -1,0 +1,617 @@
+================================================================================
+BRAND MIRROR — FULL WEBSITE SUMMARY
+================================================================================
+
+Product Name:     Brand Mirror
+Tagline:          Co-Branded Marketing Platform
+Slogan:           Brand Distribution OS
+Purpose:          A production-ready SaaS platform that lets manufacturers
+                  create co-branded marketing templates and distribute them to
+                  a retailer network. Retailers receive personalized creatives
+                  with their store logo, name, and address automatically applied.
+
+Origin:           Rebuilt from the original lamama.html prototype into a full
+                  React + Express application. Internal package names may still
+                  use "mirror" (e.g. mirror-frontend).
+
+License:          Private — Brand Mirror Enterprise
+
+
+================================================================================
+PRODUCTION URLS
+================================================================================
+
+  Frontend (SPA):   https://brandmirror.socialsolicitor.tech
+  API:              https://brandmirror-api.socialsolicitor.tech/api
+  Uploads:          https://brandmirror-api.socialsolicitor.tech/uploads
+
+  Local frontend:   http://localhost:5173
+  Local API:        http://localhost:3001/api
+
+  Frontend deploy:  frontend/deploy/deploy.sh  (rsync dist + .htaccess)
+  SPA fallbacks:    frontend/scripts/copy-spa-fallbacks.sh (per-route index.html)
+  Brand assets:     frontend/scripts/sync-brand-assets.sh (logos from backend/uploads)
+
+
+================================================================================
+WHAT THE PLATFORM DOES
+================================================================================
+
+Manufacturers design visual campaign templates (posters, social assets, etc.)
+on a canvas editor. Templates contain dynamic placeholders for:
+
+  - Manufacturer logo, name, address, phone
+  - Retailer logo, name, address, phone
+  - Custom text and image slots
+  - Current date variables
+
+When a retailer opens a published template, the system resolves those
+placeholders with real brand data — producing a co-branded creative without
+manual editing.
+
+Manufacturers manage their retailer network, organize retailers into groups,
+publish templates to all retailers or specific groups, and track downloads,
+shares, and engagement across the network.
+
+Retailers browse assigned templates, preview them with their store identity,
+download assets, and share them.
+
+
+================================================================================
+PUBLIC MARKETING SITE (UNAUTHENTICATED)
+================================================================================
+
+Routes and behavior:
+
+  /              HomeRoute → LandingPage (logged-in users redirect to their portal)
+  /linktree      Compact hub page (login, website, tutorial, WhatsApp, demo CTA)
+  /privacy       Privacy Policy (LegalPageLayout)
+  /terms         Terms of Service (LegalPageLayout)
+  /login         Login (GuestRoute)
+  /forgot-password
+
+Landing page sections (frontend/src/components/landing/):
+
+  - Hero — headline "Publish Once. Distribute Everywhere.", live campaign card
+  - Trusted by — manufacturer logo strip
+  - How it works — 3-step flow (#how-it-works)
+  - Campaign gallery — co-branded creative previews (#gallery)
+  - Product screens — browser-framed UI mocks (#showcase):
+      manufacturer campaigns, retailer preview, asset library, templates
+  - Comparison — vs manual co-branding
+  - Testimonials
+  - CTA + contact (#contact)
+  - Footer — links to /privacy, /terms, /login (no inline legal text)
+
+Visual system:
+
+  - Dark navy background (#020B1E / #020B1D), blue→purple gradients (#2F7DFF → #7B4DFF)
+  - Glassmorphism cards, grid/glow backgrounds (LandingEffects)
+  - Framer Motion scroll reveals
+  - Campaign previews: CampaignCreativePreview (inline CSS/React, no broken SVG deps)
+  - Marketing assets: frontend/public/landing/ (SVG mocks), synced brand webp in /brand/
+
+Linktree (/linktree):
+
+  - Mobile-first, minimal scroll — hero, dashboard preview card, 4 action links, contact
+  - No QR code or heavy footer nav
+
+
+================================================================================
+USER ROLES
+================================================================================
+
+1. MANUFACTURER
+   Primary customer. Creates templates, manages retailers, views analytics,
+   configures company brand settings.
+
+2. RETAILER
+   Store operator in the manufacturer's network. Consumes co-branded
+   templates, uploads store logo/profile, downloads and shares assets.
+
+3. ADMIN
+   Platform administrator. Basic dashboard shell exists; full admin modules
+   marked as enterprise deployment.
+
+
+================================================================================
+TECHNOLOGY STACK
+================================================================================
+
+FRONTEND
+  - React 19 + TypeScript
+  - Vite (dev server on http://localhost:5173)
+  - React Router 7
+  - TanStack Query (server state / API caching)
+  - Zustand (auth store, editor store, shell store)
+  - Tailwind CSS 4 + shadcn/ui (Radix primitives)
+  - Framer Motion (page transitions, landing animations)
+  - React Hook Form + Zod (form validation)
+  - Axios (HTTP client, VITE_API_URL in production)
+  - react-rnd (drag/resize on template canvas)
+  - @dnd-kit (layer reordering)
+  - Recharts (analytics charts)
+  - html-to-image (PNG/JPG export from preview)
+  - jspdf + jspdf-autotable (analytics report export)
+
+BACKEND
+  - Node.js + Express 5 + TypeScript
+  - mysql2 + MySQL 8
+  - JWT access + refresh tokens (bcrypt password hashing)
+  - Multer + Sharp (file uploads and image processing)
+  - Zod (request validation)
+  - Helmet, CORS, rate limiting
+  - Nodemailer (password reset / transactional email; logo as CID PNG for Gmail)
+
+STORAGE
+  - Local filesystem by default (backend/uploads/ directory)
+  - S3-ready abstraction (configurable via STORAGE_DRIVER env)
+  - Production: STORAGE_BASE_URL points API uploads host for absolute asset URLs
+
+INFRASTRUCTURE
+  - Local MySQL 8 development (database name `mirror` in .env.example)
+  - Production MySQL database: `brandmirror`
+  - Shared hosting deploy (SSH/rsync) for frontend and backend
+
+
+================================================================================
+PROJECT STRUCTURE
+================================================================================
+
+Brand Mirror/
+├── frontend/           React SPA
+│   ├── deploy/             deploy.sh, .env.production, config.sh
+│   ├── public/
+│   │   ├── brand/          logo.webp, icon.webp, favicon (synced from backend)
+│   │   └── landing/        marketing SVG mocks (creatives/, assets/)
+│   └── src/
+│       ├── pages/          landing, linktree, legal, manufacturer, retailer, admin, auth
+│       ├── components/     landing/, editor/, primitives/, retailers/, linktree/
+│       ├── features/       Editor utilities (layers, alignment, variables)
+│       ├── hooks/          useBrandAssets, useTemplatePersistence, useAuthActions
+│       ├── services/       API client wrappers
+│       ├── store/          Zustand stores
+│       ├── routes/         React Router config + ProtectedRoute / GuestRoute
+│       ├── design-system/  brand tokens (productName, colors, gradients)
+│       └── utils/          Template renderer, resolveAssetUrl / resolveLogoUrl
+├── backend/            Express API
+│   ├── deploy/             production deploy scripts
+│   └── src/
+│       ├── modules/        auth, retailers, templates, profile, assets, notifications
+│       ├── middleware/     auth, upload, error handling
+│       ├── emails/         templates + embedded brand logo PNG
+│       ├── utils/          JWT, storage, image processing, username, storeLogo
+│       └── db/             schema.sql + seed + queries
+├── backend/uploads/    Local file storage
+├── WEBSITE_SUMMARY.txt This document
+└── lamama.html         Original prototype reference
+
+
+================================================================================
+AUTHENTICATION & SECURITY
+================================================================================
+
+- Login with username + password
+- JWT access token + refresh token flow
+- Role-based route protection (ProtectedRoute component)
+- GuestRoute for login/forgot-password only when logged out
+- Passwords hashed with bcrypt (12 rounds for new retailers)
+- Forgot password with email (production SMTP configured)
+- CORS_ORIGIN must match frontend origin (localhost:5173 dev, production domain)
+
+USERNAME RULES (current)
+  - Lowercase only: a-z, 0-9, ., _, -
+  - Minimum 3 characters, maximum 50
+  - Automatically lowercased on input and at API level
+  - Availability checked before retailer creation
+  - Login normalizes username to lowercase
+
+DEMO CREDENTIALS
+  Bootstrap accounts are created by npm run db:seed (see backend/src/db/seedData.ts).
+
+
+================================================================================
+MANUFACTURER PORTAL — PAGES & FEATURES
+================================================================================
+
+URL BASE: /manufacturer
+
+NAVIGATION
+  Dashboard | Templates | Retailers | Analytics | Settings
+
+--- DASHBOARD (/manufacturer/dashboard) ---
+  - Welcome hero with company name
+  - KPI cards: Active retailers, Published campaigns, Downloads, Engagement
+  - 7-day performance chart (downloads + shares from analytics API)
+  - Quick actions: Create template, View analytics
+  - Wired to live dashboard API (no hardcoded fake chart data)
+
+--- TEMPLATES GALLERY (/manufacturer/templates) ---
+  - Grid/masonry view of all templates
+  - Search by name/caption
+  - Filter by visibility (All / Public / Private)
+  - Actions: Edit, Preview, Publish, Delete
+  - Publish dialog: set PUBLIC/PRIVATE visibility, target ALL retailers or
+    specific retailer groups
+  - Template preview modal with live placeholder resolution
+  - Mobile-responsive layout and preview modals
+
+--- TEMPLATE EDITOR (/manufacturer/editor) — full-screen ---
+  Canvas-based WYSIWYG editor for building templates.
+  Design studio requires viewport ≥ 768px (tablet+); smaller screens show
+  DesignStudioUnavailable with guidance to use a larger device.
+
+  Canvas features:
+    - Custom canvas width/height
+    - Background image upload (image/gif/video support in schema)
+    - Canvas extension bands (top/bottom/left/right) with drag resize handles
+    - Drag-and-drop placeholders (react-rnd)
+    - Resize with aspect-ratio lock for logo slots
+    - Rotate placeholders (15° increments)
+    - Snap-to-grid with configurable grid size
+    - Alignment guides and snapping
+    - Multi-select and group operations
+    - Undo/redo history
+    - Layers panel (show/hide, lock, reorder via dnd-kit)
+    - Zoom controls
+
+  Placeholder types:
+    MFG_LOGO, RET_LOGO, MFG_ADDRESS, RET_ADDRESS, TEXT, IMAGE
+
+  Properties panel:
+    - Typography: font family, size, weight, style, decoration, transform
+    - Color, opacity, letter spacing, line height, alignment
+    - Auto-scale text to fit container
+    - Logo object-fit (contain/cover)
+    - Canvas extensions panel
+
+  Preview mode:
+    - Full-screen preview with retailer selector
+    - Resolves all placeholders with selected retailer's real data
+    - Right sidebar (PreviewStyleToolbar) for editing selected element styles
+    - Drag-to-move elements in preview
+    - Save (draft) and Publish actions in top bar
+    - Export PNG and JPG via html-to-image
+    - Responsive preview sizing (fit-to-viewport on mobile)
+
+  Persistence:
+    - Save draft + Publish via useTemplatePersistence hook
+    - Shared save logic across EditorTopBar, preview header, PropertiesPanel
+
+--- RETAILERS (/manufacturer/retailers) ---
+  Network management hub.
+
+  Summary stats row:
+    Active Retailers | Groups | Downloads | Shares
+    (downloads/shares from dashboard API; per-card stats on each retailer)
+
+  Toolbar:
+    Search retailers, filter by status, filter by location
+
+  Retailer cards (compact grid, mobile-responsive):
+    - Auto-generated store logo (from store name initials + color) or uploaded logo
+    - Store name, address, group pills, download/share counts
+    - Active status indicator
+    - @username handle
+    - Click card → retailer detail page
+    - Tags icon → assign groups dialog
+
+  Add retailer modal:
+    - Store name, Username (ID), Password, Phone
+    - Optional group assignment (searchable GroupMultiSelect)
+    - Username availability check (debounced)
+    - "Create retailer" — keeps modal open with credentials
+    - "Create + WhatsApp" — creates, opens WhatsApp with credentials, closes modal
+
+  Manage Groups drawer:
+    - List/create/delete retailer groups with color labels
+    - Delete confirmation warns if templates published to that group
+    - Collapsible searchable group multi-select for assignments
+
+  Edit retailer dialog (inline from list)
+
+--- RETAILER DETAILS (/manufacturer/retailers/:retailerId) ---
+  - Back navigation to retailers list
+  - Header: auto-generated or uploaded store logo, store name, status badge
+  - Actions: WhatsApp credentials, Edit, Disable
+  - Info cards: Username, Email, Phone, Address
+  - Performance metrics: Total Downloads, Total Shares, Engagement Score,
+    Share Conversion
+  - 6-Month Trend Analysis chart (downloads/shares)
+  - Password reset with WhatsApp share option
+  - Mobile-responsive layout
+
+--- ANALYTICS (/manufacturer/analytics) ---
+  Date range selector: 7 / 30 / 90 days or custom range
+
+  Sections:
+    - KPI cards with sparklines: Downloads, Shares, Active Retailers, Campaign Reach
+    - Performance Trends area chart (toggle downloads/shares)
+    - Engagement Funnel: Templates Published → Retailers Assigned → Downloads → Shares
+    - Top Retailers leaderboard
+    - Top Campaigns leaderboard
+    - Campaign Performance table
+    - Export Report (JSON download)
+
+  Removed from UI: Activity Timeline, AI Insights panels
+
+--- SETTINGS (/manufacturer/settings) ---
+  Tabs: Profile | Brand Assets
+
+  Profile tab:
+    - Company name, address, phone, email
+    - Logo upload with preview/zoom dialog
+
+  Brand Assets tab:
+    - Manufacturer logo management
+
+
+================================================================================
+RETAILER PORTAL — PAGES & FEATURES
+================================================================================
+
+URL BASE: /retailer
+
+NAVIGATION
+  Dashboard | Brand Assets | My Templates | Store Profile
+
+--- DASHBOARD (/retailer/dashboard) ---
+  Retailer-facing overview of available assets and activity.
+  Mobile-responsive cards and featured template preview.
+
+--- BRAND ASSETS / MY TEMPLATES (/retailer/templates) ---
+  - /retailer/assets redirects to /retailer/templates
+  - Masonry grid of published templates assigned to this retailer
+  - Search templates
+  - Preview modal with co-branded TemplatePreview (retailer logo/name/address applied)
+  - Responsive full-screen preview on mobile
+  - Download button (tracks download count)
+  - Share tracking via assets API
+  - Upload paths resolved via resolveAssetUrl() for production API host
+
+--- STORE PROFILE (/retailer/profile) ---
+  - Upload store logo
+  - Edit store name, address, email
+  - Profile data feeds into template placeholder resolution
+
+
+================================================================================
+ADMIN PORTAL
+================================================================================
+
+URL BASE: /admin
+
+  Dashboard — placeholder admin overview
+  Analytics — shared AnalyticsPage component
+  Settings — shared SettingsPage component
+
+Full admin modules noted as enterprise deployment.
+
+
+================================================================================
+TEMPLATE SYSTEM — HOW CO-BRANDING WORKS
+================================================================================
+
+1. Manufacturer builds a template in the editor with typed placeholders.
+2. Template is saved (draft) or published with visibility + group targeting.
+3. Retailer opens template → backend getPreview resolves:
+     manufacturerLogo, manufacturerName, manufacturerAddress, manufacturerPhone
+     retailerLogo, retailerName, retailerAddress, retailerPhone
+4. Frontend TemplatePreview / CanvasPlaceholder render resolved content.
+5. Variable tokens supported: {{manufacturer_name}}, {{retailer_logo}},
+   {{retailer_address}}, {{current_date}}, etc.
+
+RETAILER LOGO FALLBACK
+  If a retailer has not uploaded a logo, the system auto-generates one from
+  the store name:
+    - Initials from first letters of words (e.g. "AB Jewellers" → AB,
+      "Online Store" → OS)
+    - Consistent color palette derived from store name hash
+    - SVG data URL (not stored in database)
+  Used on: retailer cards, detail page, template previews, RET_LOGO placeholders
+
+PUBLISH SCOPES
+  ALL   — visible to entire retailer network
+  GROUPS — visible only to selected retailer groups (TemplateGroupTarget)
+
+ASSET URLS IN PRODUCTION
+  Relative paths like /uploads/... are prefixed with STORAGE_BASE_URL (API host)
+  in the frontend via resolveAssetUrl() / resolveLogoUrl() so images load when
+  the SPA is served from a different domain than the API.
+
+
+================================================================================
+RETAILER GROUPS
+================================================================================
+
+  - Manufacturers create named groups with optional color tags
+  - Retailers can belong to multiple groups (RetailerGroupMember)
+  - Templates can target specific groups (TemplateGroupTarget)
+  - Group delete warns if templates are published to that group
+  - Used for regional/segmented campaign distribution
+
+
+================================================================================
+DATABASE MODELS (MySQL via mysql2)
+================================================================================
+
+  User              — auth account (username, email, passwordHash, role)
+  RefreshToken      — JWT refresh token storage
+  Manufacturer      — company profile linked to User
+  Retailer          — store profile linked to User + Manufacturer
+  Template          — campaign template with editorJson (JSON canvas state)
+  RetailerGroup     — named retailer segment
+  RetailerGroupMember — many-to-many retailer ↔ group
+  TemplateGroupTarget — many-to-many template ↔ group (publish targeting)
+  AssetShare        — per-template per-retailer download/share counters
+  Notification      — in-app notifications (backend exists; frontend UI removed)
+
+
+================================================================================
+API ENDPOINTS (Backend — /api prefix)
+================================================================================
+
+AUTH
+  POST   /auth/login
+  POST   /auth/refresh
+  POST   /auth/logout
+  POST   /auth/forgot-password
+  GET    /auth/me
+
+RETAILERS (Manufacturer)
+  GET    /retailers
+  POST   /retailers
+  PUT    /retailers/:id
+  DELETE /retailers/:id
+  GET    /retailers/username-availability
+  GET    /retailers/:id/analytics
+  POST   /retailers/:id/reset-password
+  PUT    /retailers/:id/groups
+  GET    /retailers/groups
+  POST   /retailers/groups
+  PUT    /retailers/groups/:groupId
+  DELETE /retailers/groups/:groupId
+
+TEMPLATES
+  GET    /templates
+  GET    /templates/editor/default
+  GET    /templates/:id
+  GET    /templates/:id/preview
+  POST   /templates
+  PUT    /templates/:id
+  DELETE /templates/:id
+  POST   /templates/:id/publish
+
+PROFILE
+  GET    /profile
+  PUT    /profile
+  GET    /profile/dashboard
+  GET    /profile/analytics
+
+ASSETS
+  POST   /assets/upload
+  POST   /assets/logo
+  POST   /assets/background
+  POST   /assets/brand-logos
+  POST   /assets/:templateId/download
+  POST   /assets/:templateId/share
+
+NOTIFICATIONS (backend only — no frontend UI currently)
+  GET    /notifications
+  GET    /notifications/unread-count
+  PUT    /notifications/:id/read
+
+
+================================================================================
+UI / UX DESIGN
+================================================================================
+
+APP (MANUFACTURER / RETAILER / ADMIN)
+  - Dark-mode SaaS aesthetic (Linear / Stripe inspired)
+  - Sidebar navigation with icon + label
+  - Top bar: page title, theme toggle, user avatar (initials from username)
+  - Surface/card components with subtle borders and gradients
+  - FadeIn / HoverLift motion on page sections and cards
+  - Toast notifications for actions
+  - Dialog modals for create/edit flows
+  - Responsive grid layouts; mobile layouts for retailers, templates, previews
+  - Custom scrollbar styling on group lists
+
+MARKETING SITE
+  - Deep navy (#020B1E), electric blue/purple gradients, cyan accents
+  - Glass cards, subtle grid overlays, hero glow
+  - CampaignCreativePreview for reliable marketing thumbnails
+
+REMOVED FROM UI (intentional simplifications)
+  - Global search bar
+  - Notifications drawer, routes, settings tab, dashboard feed
+  - Dashboard activity timeline
+  - Analytics Activity Timeline and AI Insights panels
+  - Retailer details "Actionable Insights" section
+  - Landing: tabbed showcase, features grid, workflow section (replaced by
+    campaign gallery + product screens)
+
+
+================================================================================
+LOCAL DEVELOPMENT SETUP
+================================================================================
+
+1. Create MySQL database: CREATE DATABASE mirror;
+
+2. Backend:
+   cd backend
+   cp .env.example .env
+   npm install
+   npm run db:schema
+   npm run db:seed
+   npm run dev          → http://localhost:3001
+
+3. Frontend:
+   cd frontend
+   cp .env.example .env   # VITE_API_URL=http://localhost:3001/api
+   npm install
+   npm run sync:brand     # optional: copy logos into public/brand
+   npm run dev            → http://localhost:5173
+
+
+================================================================================
+ENVIRONMENT & DEPLOYMENT NOTES
+================================================================================
+
+  - See backend/.env.example and frontend/.env.example
+  - DATABASE_URL for MySQL connection
+  - JWT secrets and expiry configuration
+  - CORS_ORIGIN — must include production frontend origin when API is public
+  - STORAGE_DRIVER=local (default) or s3 for AWS
+  - STORAGE_BASE_URL — public URL prefix for uploaded files (required in prod)
+  - Schema in backend/src/db/schema.sql (npm run db:schema)
+  - Frontend production build: npm run build (runs sync:brand + tsc + vite)
+  - Frontend deploy: cd frontend && npm run deploy
+  - SPA routing on static host: copy-spa-fallbacks.sh creates route/index.html copies
+  - favicon.ico copied from brand/favicon.webp at build time
+
+
+================================================================================
+KEY BUSINESS FLOWS
+================================================================================
+
+FLOW 1 — ONBOARD A RETAILER
+  Manufacturer → Retailers → Add retailer → fill form → create (optionally
+  share credentials via WhatsApp) → assign to groups
+
+FLOW 2 — CREATE & PUBLISH A CAMPAIGN
+  Manufacturer → Create template → design on canvas → Save draft → Publish
+  (choose visibility + groups) → retailers see it in Brand Assets
+
+FLOW 3 — RETAILER USES A TEMPLATE
+  Retailer → Brand Assets → preview co-branded template → Download PNG/JPG
+  → share (tracked in AssetShare counters)
+
+FLOW 4 — MEASURE PERFORMANCE
+  Manufacturer → Analytics → review KPIs, funnel, top retailers/campaigns
+  → or Retailer Details for per-store 6-month trends
+
+FLOW 5 — PROSPECT DISCOVERS BRAND MIRROR
+  Visitor → Landing page or /linktree → Get a Demo / Login → manufacturer or
+  retailer onboarding via existing auth flows
+
+
+================================================================================
+SUMMARY
+================================================================================
+
+Brand Mirror is a B2B2C brand asset platform connecting manufacturers with their
+retailer networks. Manufacturers design once; retailers get personalized
+co-branded marketing materials automatically. The app covers the full lifecycle:
+network management, visual template authoring, dynamic brand injection, asset
+distribution, download/share tracking, and analytics — in a modern dark React SPA
+backed by a typed Express + MySQL API.
+
+A public marketing site (landing, linktree, legal pages) sits alongside the
+authenticated manufacturer, retailer, and admin portals, deployed at
+brandmirror.socialsolicitor.tech with the API at brandmirror-api.socialsolicitor.tech.
+
+================================================================================
+Generated: June 2026
+Project path: ./
+================================================================================

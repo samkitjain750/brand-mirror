@@ -1,0 +1,49 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+!**/.env.example
+!**/.env.production.example
+*.pem
+*.key
+*.p12
+*service-account*.json
+credentials/
+
+# Build output / caches
+dist/
+build/
+.next/
+.cache/
+*.tsbuildinfo
+
+# Data / uploads / backups / dumps
+uploads/
+backups/
+*.sqlite
+*.sqlite3
+*.db
+backup*.sql
+*.sql.zip
+*.log
+logs/
+
+# Client data exports
+*-import.json
+*.xlsx
+*.xls
+*.csv
+
+# Archives
+*.zip
+*.tar.gz
+*.tgz
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
